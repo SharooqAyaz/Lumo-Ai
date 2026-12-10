@@ -227,3 +227,20 @@ async def upload(file: UploadFile = File(...)):
     for i in range(0, len(words), 200):
         q("insert into chunks(doc,text) values(?,?)", (file.filename, " ".join(words[i:i + 200])))
     return {"ok": True, "words": len(words)}
+    # ---------- delete ----------
+@app.delete("/todos/{id}")
+def delete_todo(id: int):
+    q("delete from todos where id=?", (id,))
+    return {"ok": True}
+
+
+@app.delete("/reminders/{id}")
+def delete_reminder(id: int):
+    q("delete from reminders where id=?", (id,))
+    return {"ok": True}
+
+
+@app.delete("/expenses/{id}")
+def delete_expense(id: int):
+    q("delete from expenses where id=?", (id,))
+    return {"ok": True}

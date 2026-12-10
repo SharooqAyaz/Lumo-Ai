@@ -315,41 +315,46 @@ export default function App() {
           <div className="mx-auto w-full max-w-2xl space-y-2 overflow-y-auto">
             <h2 className="pb-2 text-xl font-medium">{T.todo}</h2>
             {s?.todos.length ? s.todos.map((t) => (
-              <label key={t.id} className={`${card} flex items-center gap-3 text-sm`}>
+              <div key={t.id} className={`${card} flex items-center gap-3 text-sm`}>
                 <input type="checkbox" checked={!!t.done}
                   onChange={() => fetch(`${API}/todos/${t.id}/toggle`, { method: "POST" }).then(refresh)} />
-                <span dir="auto" className={t.done ? "text-[#6b7a71] line-through" : ""}>{t.text}</span>
-              </label>
+                <span dir="auto" className={`flex-1 ${t.done ? "text-[#6b7a71] line-through" : ""}`}>{t.text}</span>
+                <button aria-label="Delete" className="text-[#6b7a71] hover:text-[#ff7a7a]"
+                  onClick={() => fetch(`${API}/todos/${t.id}`, { method: "DELETE" }).then(refresh)}>✕</button>
+              </div>
             )) : <Empty t={T.noTodos} />}
           </div>
-        )}
+          )}
 
-        {view === "reminders" && (
+        {view === "reminders" &&  (
           <div className="mx-auto w-full max-w-2xl space-y-2 overflow-y-auto">
             <h2 className="pb-2 text-xl font-medium">{T.reminders}</h2>
             {s?.reminders.length ? s.reminders.map((r) => (
-              <div key={r.id} className={`${card} flex justify-between gap-3 text-sm`}>
-                <span dir="auto">{r.text}</span>
+              <div key={r.id} className={`${card} flex items-center gap-3 text-sm`}>
+                <span dir="auto" className="flex-1">{r.text}</span>
                 <span className="text-[#5fd0a0]" dir="ltr">{r.due}</span>
+                <button aria-label="Delete" className="text-[#6b7a71] hover:text-[#ff7a7a]"
+                  onClick={() => fetch(`${API}/reminders/${r.id}`, { method: "DELETE" }).then(refresh)}>✕</button>
               </div>
             )) : <Empty t={T.noReminders} />}
           </div>
         )}
 
-        {view === "expenses" && (
+        {view === "expenses" &&(
           <div className="mx-auto w-full max-w-2xl space-y-2 overflow-y-auto">
             <h2 className="pb-2 text-xl font-medium">
               {T.expenses}: <span className="text-[#5fd0a0]">{s?.total ?? 0}</span>
             </h2>
             {s?.expenses.length ? s.expenses.map((e) => (
-              <div key={e.id} className={`${card} flex justify-between gap-3 text-sm`}>
-                <span dir="auto">{e.category}{e.note ? ` · ${e.note}` : ""}</span>
+              <div key={e.id} className={`${card} flex items-center gap-3 text-sm`}>
+                <span dir="auto" className="flex-1">{e.category}{e.note ? ` · ${e.note}` : ""}</span>
                 <span>{e.amount}</span>
+                <button aria-label="Delete" className="text-[#6b7a71] hover:text-[#ff7a7a]"
+                  onClick={() => fetch(`${API}/expenses/${e.id}`, { method: "DELETE" }).then(refresh)}>✕</button>
               </div>
             )) : <Empty t={T.noExpenses} />}
           </div>
         )}
-
         {view === "memory" && (
           <div className="mx-auto w-full max-w-2xl space-y-2 overflow-y-auto">
             <h2 className="pb-2 text-xl font-medium">{T.memory}</h2>
