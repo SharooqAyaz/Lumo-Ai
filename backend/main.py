@@ -15,7 +15,8 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 URL = "https://api.groq.com/openai/v1/chat/completions"
 MODELS = {"GPT-OSS 120B": "openai/gpt-oss-120b", "Llama 3.3 70B": "llama-3.3-70b-versatile"}
 
-db = sqlite3.connect("app.db", check_same_thread=False)
+DB_PATH = "/tmp/app.db" if os.environ.get("VERCEL") else "app.db"
+db = sqlite3.connect(DB_PATH, check_same_thread=False)
 db.row_factory = sqlite3.Row
 db.executescript("""
 create table if not exists todos(id integer primary key, text text, done int default 0);
