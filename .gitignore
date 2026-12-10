@@ -1,0 +1,10 @@
+# secrets aur database
+backend/.env
+backend/app.db
+# python
+backend/venv/
+__pycache__/
+# node
+frontend-app/node_modules/
+frontend-app/.next/
+.env*.local
